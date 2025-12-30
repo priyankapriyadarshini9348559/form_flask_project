@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thank You</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: Arial;
+            overflow: hidden;
+        }
+
+        /* Dolphin video background */
+        video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        /* Panda GIF on top */
+        .panda {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 200px;
+            z-index: -1;
+            opacity: 0.8;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Thank You card */
+        .card {
+            background: rgba(255,255,255,0.9);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            position: relative;
+            top: 50px;
+            margin: auto;
+        }
+
+        .card h2 {
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Dolphin video background -->
+<video autoplay muted loop>
+    <source src="{{ url_for('static', filename='videos/dolphins.mp4') }}" type="video/mp4">
+</video>
+
+<!-- Panda GIF floating -->
+<img class="panda" src="{{ url_for('static', filename='images/panda.gif') }}" alt="Panda">
+
+<!-- Thank You card -->
+<div class="card">
+    <h2>🐼 Thank You!</h2>
+    <p><b>Name:</b> {{ name }}</p>
+    <p><b>Age:</b> {{ age }}</p>
+    <p><b>Email:</b> {{ email }}</p>
+</div>
+
+</body>
+</html>

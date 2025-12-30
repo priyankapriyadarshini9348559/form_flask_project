@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dolphin Form</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Video background */
+        video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -1;
+            object-fit: cover;
+        }
+
+        /* Form box */
+        .form-box {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 12px;
+            width: 320px;
+            margin: auto;
+            margin-top: 120px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            background: #0077ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #005edc;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Video Background -->
+<video autoplay muted loop>
+     <source src="{{ url_for('static', filename='videos/dolphins.mp4.mp4') }}" type="video/mp4">
+</video>
+
+<!-- Form -->
+<div class="form-box">
+    <h2>Welcome 🌊</h2>
+
+    <form action="/submit" method="POST">
+        <input type="text" name="name" placeholder="Enter name" required>
+        <input type="number" name="age" placeholder="Enter age" required>
+        <input type="email" name="email" placeholder="Enter email" required>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>
